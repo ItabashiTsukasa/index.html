@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>北陸電力株式会社 2027 新卒採用</title>
+    <meta name="description" content="北陸の鼓動を、未来へつなぐ。北陸電力株式会社 2027年卒採用サイト。">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- UI Overlay: Progress Bar -->
+    <div class="ui-overlay">
+        <div class="progress-container">
+            <div class="progress-bar active" id="bar-1"></div>
+            <div class="progress-bar" id="bar-2"></div>
+            <div class="progress-bar" id="bar-3"></div>
+            <div class="progress-bar" id="bar-4"></div>
+            <div class="progress-bar" id="bar-5"></div>
+        </div>
+        <div class="brand-logo">北陸電力 RECRUITING 2027</div>
+        <div class="scroll-hint">
+            <span>SWIPE</span>
+            <div class="arrow-right">→</div>
+        </div>
+    </div>
+
+    <main class="story-container" id="story-container">
+
+        <!-- Scene 1: First View (Immersive Video) -->
+        <section class="scene" id="scene-1">
+            <div class="video-bg-placeholder">
+                <!-- In production, use <video autoplay muted loop playsinline src="hero.mp4"></video> -->
+                <div class="noise-overlay"></div>
+                <div class="video-content">
+                    <p class="tagline">北陸の鼓動を、未来へつなぐ。</p>
+                    <h1 class="main-copy">挑んだ歴史が、<br>今の光だ。</h1>
+                    <div class="scroll-down-indicator">SCROLL >></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 2: History & Narrative (Swipe Storytelling) -->
+        <section class="scene" id="scene-2">
+            <div class="content-wrapper">
+                <h2 class="section-title">CHALLENGER DNA</h2>
+                <div class="horizontal-scroll-content">
+                    <div class="card history-card">
+                        <div class="card-image img-dam"></div>
+                        <div class="card-text">
+                            <h3>1950s: 有峰ダム建設</h3>
+                            <p>「世紀の難工事」と呼ばれた挑戦。<br>不屈の精神はここから始まった。</p>
+                        </div>
+                    </div>
+                    <div class="card history-card">
+                        <div class="card-image img-noto"></div>
+                        <div class="card-text">
+                            <h3>2024: 能登復旧</h3>
+                            <p>震災発生からわずか数時間で現場へ。<br>灯りを守る使命は、揺るがない。</p>
+                        </div>
+                    </div>
+                    <div class="card history-card">
+                        <div class="card-image img-future"></div>
+                        <div class="card-text">
+                            <h3>FUTURE: 脱炭素への道</h3>
+                            <p>地域と共に挑む、<br>エネルギーの新しい形。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 3: Data of Wellness (Interactive) -->
+        <section class="scene" id="scene-3">
+            <div class="content-wrapper">
+                <h2 class="section-title">WELLNESS DATA</h2>
+                <p class="section-desc">数字で証明する、心理的安全性。</p>
+                
+                <div class="data-grid">
+                    <div class="data-item" onclick="toggleData(this)">
+                        <div class="data-number">81<span class="unit">%</span></div>
+                        <div class="data-label">有給取得率</div>
+                        <div class="data-detail">全国平均を大きく上回る取得率。<br>オンオフの切り替えが、<br>良い仕事を生む。</div>
+                    </div>
+                    <div class="data-item" onclick="toggleData(this)">
+                        <div class="data-number">123<span class="unit">日</span></div>
+                        <div class="data-label">年間休日</div>
+                        <div class="data-detail">完全週休2日制＋祝日。<br>自分の時間を大切にできる環境。</div>
+                    </div>
+                    <div class="data-item highlight" onclick="toggleData(this)">
+                        <div class="data-number">High</div>
+                        <div class="data-label">可処分所得</div>
+                        <div class="data-detail">東京と比較しても<br>「使えるお金」は多い。<br>豊かな暮らしがここにある。</div>
+                    </div>
+                </div>
+                <div class="tap-hint">👆 数字をタップして詳細を見る</div>
+            </div>
+        </section>
+
+        <!-- Scene 4: People & Workstyle (Vlog Style) -->
+        <section class="scene" id="scene-4">
+            <div class="content-wrapper">
+                <h2 class="section-title">REAL VLOG</h2>
+                <div class="vlog-grid">
+                    <div class="vlog-item">
+                        <div class="vlog-thumb thumb-1">
+                            <span class="play-icon">▶</span>
+                        </div>
+                        <p>AM 10:00<br>若手社員の現場ルーティン</p>
+                    </div>
+                    <div class="vlog-item">
+                        <div class="vlog-thumb thumb-2">
+                            <span class="play-icon">▶</span>
+                        </div>
+                        <p>PM 15:00<br>ハイパーフレックスでサーフィンへ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 5: Conversion -->
+        <section class="scene" id="scene-5">
+            <div class="content-wrapper centered">
+                <h2 class="section-title">JOIN US</h2>
+                <p class="final-message">まずは、少しだけ<br>未来の話をしませんか。</p>
+                
+                <div class="cta-container">
+                    <a href="#" class="btn btn-line">
+                        <span class="icon-line">L</span> LINEでつながる
+                    </a>
+                    <a href="#" class="btn btn-primary">
+                        先輩の話を聞いてみる
+                    </a>
+                </div>
+                
+                <footer class="lp-footer">
+                    <small>© Hokuriku Electric Power Company.</small>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
