@@ -1,150 +1,272 @@
 <!DOCTYPE html>
-
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>北陸電力株式会社 2027 新卒採用</title>
-    <meta name="description" content="北陸の鼓動を、未来へつなぐ。北陸電力株式会社 2027年卒採用サイト。">
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北陸電力 2027年度新卒採用 | 君の仕事が、この街の心臓になる。</title>
+    <meta name="description" content="Stable Foundation, Dynamic Future. 伝統と革新、その両輪で未来を創る。北陸電力の挑戦は、君と共に。">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js (CDN) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Font Awesome (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* グローバルスタイルとカスタムユーティリティ */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc; /* bg-gray-50 */
+            color: #1f2937; /* text-gray-800 */
+        }
+
+        /* Glassmorphism効果 */
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.3);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* アニメーション */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .animate-scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        /* Dopamine Colors用Tailwind設定 */
+        .brand-blue { color: #2563eb; }
+        .bg-brand-blue { background-color: #2563eb; }
+        .accent-yellow { color: #facc15; } /* 黄色系 */
+        .bg-accent-yellow { background-color: #facc15; }
+
+        /* サムゾーンを意識したボタン */
+        .thumb-zone-button {
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+        }
+    </style>
 </head>
-<body>
+<body x-data="{ openMenu: false }">
 
-    <!-- UI Overlay: Progress Bar -->
-    <div class="ui-overlay">
-        <div class="progress-container">
-            <div class="progress-bar active" id="bar-1"></div>
-            <div class="progress-bar" id="bar-2"></div>
-            <div class="progress-bar" id="bar-3"></div>
-            <div class="progress-bar" id="bar-4"></div>
-            <div class="progress-bar" id="bar-5"></div>
+    <!-- 1. Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" 
+            :class="{ 'bg-white/80 backdrop-blur-sm shadow-md': !openMenu }">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black text-blue-600">HOKUDEN</div>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#mission" class="text-gray-600 hover:text-blue-600 font-semibold">使命</a>
+                <a href="#vision" class="text-gray-600 hover:text-blue-600 font-semibold">未来</a>
+                <a href="#culture" class="text-gray-600 hover:text-blue-600 font-semibold">文化</a>
+                <a href="#career" class="text-gray-600 hover:text-blue-600 font-semibold">成長</a>
+            </nav>
+            <button @click="openMenu = !openMenu" class="md:hidden z-50">
+                <i class="fas text-2xl" :class="openMenu ? 'fa-times text-white' : 'fa-bars text-blue-600'"></i>
+            </button>
         </div>
-        <div class="brand-logo">北陸電力 RECRUITING 2027</div>
-        <div class="scroll-hint">
-            <span>SWIPE</span>
-            <div class="arrow-right">→</div>
+        <!-- Mobile Menu -->
+        <div x-show="openMenu" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-blue-900/95 backdrop-blur-xl flex flex-col items-center justify-center space-y-10" @click.away="openMenu = false">
+            <a href="#mission" @click="openMenu = false" class="text-white text-3xl font-bold">使命</a>
+            <a href="#vision" @click="openMenu = false" class="text-white text-3xl font-bold">未来</a>
+            <a href="#culture" @click="openMenu = false" class="text-white text-3xl font-bold">文化</a>
+            <a href="#career" @click="openMenu = false" class="text-white text-3xl font-bold">成長</a>
+            <a href="#cta" @click="openMenu = false" class="mt-8 bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-xl">エントリーする</a>
         </div>
-    </div>
+    </header>
 
-    <main class="story-container" id="story-container">
+    <!-- 2. Hero Section -->
+    <section class="h-screen w-full relative flex items-center justify-center text-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+             <img src="https://placehold.co/1200x800/1e3a8a/ffffff?text=Dynamic_Future_Vision" alt="Hero background video placeholder" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        <div class="relative z-20 px-6 animate-fade-in-up" style="animation-delay: 0.3s;">
+            <p class="mb-4 text-lg md:text-xl font-light tracking-widest">Stable Foundation, Dynamic Future</p>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight tracking-tighter">
+                君の仕事が、<br>この街の心臓になる。
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-base md:text-lg text-gray-200">
+                社会を支える揺るぎない使命感と、未来を切り拓くスマートな挑戦。<br>北陸電力は、その「両利き」の力で、君と、地域と、世界の明日を灯し続ける。
+            </p>
+        </div>
+    </section>
 
-        <!-- Scene 1: First View (Immersive Video) -->
-        <section class="scene" id="scene-1">
-            <div class="video-bg-placeholder">
-                <!-- In production, use <video autoplay muted loop playsinline src="hero.mp4"></video> -->
-                <div class="noise-overlay"></div>
-                <div class="video-content">
-                    <p class="tagline">北陸の鼓動を、未来へつなぐ。</p>
-                    <h1 class="main-copy">挑んだ歴史が、<br>今の光だ。</h1>
-                    <div class="scroll-down-indicator">SCROLL >></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Scene 2: History & Narrative (Swipe Storytelling) -->
-        <section class="scene" id="scene-2">
-            <div class="content-wrapper">
-                <h2 class="section-title">CHALLENGER DNA</h2>
-                <div class="horizontal-scroll-content">
-                    <div class="card history-card">
-                        <div class="card-image img-dam"></div>
-                        <div class="card-text">
-                            <h3>1950s: 有峰ダム建設</h3>
-                            <p>「世紀の難工事」と呼ばれた挑戦。<br>不屈の精神はここから始まった。</p>
-                        </div>
+    <main class="bg-gray-50">
+        <!-- 3. Introduction (The MISSION) -->
+        <section id="mission" class="py-20 md:py-32 px-6">
+            <div class="container mx-auto text-center">
+                <h2 class="text-sm font-bold tracking-widest text-blue-500 uppercase animate-fade-in-up">The Mission</h2>
+                <p class="mt-4 text-4xl md:text-6xl font-black text-blue-900 animate-fade-in-up" style="animation-delay: 0.2s;">"We are the Lifeline."</p>
+                <div class="mt-12 md:flex md:items-center md:gap-12 max-w-5xl mx-auto">
+                    <div class="md:w-1/2 animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <img src="https://placehold.co/600x400/1e40af/ffffff?text=Noto_Recovery_Effort" alt="能登半島地震の復旧活動" class="rounded-xl shadow-2xl">
                     </div>
-                    <div class="card history-card">
-                        <div class="card-image img-noto"></div>
-                        <div class="card-text">
-                            <h3>2024: 能登復旧</h3>
-                            <p>震災発生からわずか数時間で現場へ。<br>灯りを守る使命は、揺るがない。</p>
-                        </div>
-                    </div>
-                    <div class="card history-card">
-                        <div class="card-image img-future"></div>
-                        <div class="card-text">
-                            <h3>FUTURE: 脱炭素への道</h3>
-                            <p>地域と共に挑む、<br>エネルギーの新しい形。</p>
-                        </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0 text-left animate-fade-in-up" style="animation-delay: 0.6s;">
+                        <h3 class="text-2xl font-bold text-gray-800">これは、CSRではない。我々の存在意義そのものだ。</h3>
+                        <p class="mt-4 text-gray-600 leading-relaxed">
+                            2024年1月1日、能登半島を襲った未曾有の災害。ライフラインが絶たれた暗闇の中、我々は文字通り不眠不休で光を届け続けた。それは「社会貢献」という言葉で片付けられるものではない。地域社会の根幹を担うという、DNAに刻まれた「圧倒的な使命感」の証明だ。君が担う仕事は、人々の暮らしを守る最後の砦となる。
+                        </p>
                     </div>
                 </div>
             </div>
         </section>
+        
+        <!-- 4. Business Vision (Bento Grid Layout) -->
+        <section id="vision" class="py-20 md:py-28 px-6 bg-gray-100">
+            <div class="container mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-sm font-bold tracking-widest text-blue-500 uppercase">Ambidextrous Business</h2>
+                    <p class="mt-4 text-4xl md:text-5xl font-black text-blue-900">未来を創る、「両利き」の経営。</p>
+                    <p class="mt-4 max-w-3xl mx-auto text-gray-600">電力の安定供給という使命を守りながら、新たな収益の柱を創造する。2030年、電気事業以外の利益150億円へ。これが僕らの挑戦だ。</p>
+                </div>
 
-        <!-- Scene 3: Data of Wellness (Interactive) -->
-        <section class="scene" id="scene-3">
-            <div class="content-wrapper">
-                <h2 class="section-title">WELLNESS DATA</h2>
-                <p class="section-desc">数字で証明する、心理的安全性。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl mx-auto">
+                    <!-- Card 1: 水力発電 -->
+                    <div class="relative group col-span-1 md:col-span-2 lg:col-span-2 p-8 rounded-2xl overflow-hidden transition-transform duration-300 ease-in-out hover:scale-[1.03] glassmorphism border-none shadow-xl">
+                        <img src="https://placehold.co/800x400/2563eb/ffffff?text=Hydro_Dam" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 z-0"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+                        <div class="relative z-20 flex flex-col h-full justify-end text-white">
+                            <h3 class="text-3xl font-black">水力発電の叡智</h3>
+                            <p class="mt-2 text-gray-200">100年以上の歴史が育んだ技術力で、北陸の豊かな水からクリーンなエネルギーを。脱炭素社会の実現は、我々の手の中にある。</p>
+                        </div>
+                    </div>
+                    <!-- Card 2: 海外事業 -->
+                    <div class="relative group p-8 rounded-2xl overflow-hidden transition-transform duration-300 ease-in-out hover:scale-[1.03] glassmorphism border-none shadow-xl">
+                        <img src="https://placehold.co/400x400/3b82f6/ffffff?text=Overseas_Business" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 z-0"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+                        <div class="relative z-20 flex flex-col h-full justify-end text-white">
+                            <h3 class="text-2xl font-black">北陸から、世界へ</h3>
+                            <p class="mt-2 text-sm text-gray-200">水力発電で培ったノウハウを武器に、グローバル市場へ。君の活躍の舞台は、日本だけじゃない。</p>
+                        </div>
+                    </div>
+                     <!-- Card 3: DX・イノベーション -->
+                    <div class="relative group p-8 rounded-2xl overflow-hidden transition-transform duration-300 ease-in-out hover:scale-[1.03] glassmorphism border-none shadow-xl">
+                        <img src="https://placehold.co/400x400/60a5fa/ffffff?text=DX_Innovation" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 z-0"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+                        <div class="relative z-20 flex flex-col h-full justify-end text-white">
+                            <h3 class="text-2xl font-black">DXで、常識を覆す</h3>
+                            <p class="mt-2 text-sm text-gray-200">ドローンによる設備点検、AIでの需要予測。最新技術で、100年の歴史を持つ電力事業をスマートに進化させる。</p>
+                        </div>
+                    </div>
+                    <!-- Card 4: 新規事業 -->
+                    <div class="col-span-1 md:col-span-2 lg:col-span-4 p-8 rounded-2xl bg-blue-900 text-white flex flex-col md:flex-row items-center justify-between transition-transform duration-300 ease-in-out hover:scale-[1.02] shadow-2xl">
+                        <div class="text-center md:text-left">
+                            <h3 class="text-3xl font-black">そして、まだ見ぬ事業へ。</h3>
+                            <p class="mt-2 text-blue-200 max-w-xl">データプラットフォーム、地域創生ビジネス、e-モビリティ...。君のアイデアが、次の150億円事業になるかもしれない。</p>
+                        </div>
+                        <div class="mt-6 md:mt-0">
+                           <i class="fa-solid fa-rocket text-7xl text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Culture & Data (Psychological Safety) -->
+        <section id="culture" class="py-20 md:py-32 px-6">
+            <div class="container mx-auto text-center">
+                <h2 class="text-sm font-bold tracking-widest text-blue-500 uppercase">Psychological Safety</h2>
+                <p class="mt-4 text-4xl md:text-5xl font-black text-blue-900">最高の挑戦は、最高の安心から。</p>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-600">「ブラック企業なんじゃない？」その不安、データで払拭します。僕らが本気で社員の人生と向き合っている証です。</p>
                 
-                <div class="data-grid">
-                    <div class="data-item" onclick="toggleData(this)">
-                        <div class="data-number">81<span class="unit">%</span></div>
-                        <div class="data-label">有給取得率</div>
-                        <div class="data-detail">全国平均を大きく上回る取得率。<br>オンオフの切り替えが、<br>良い仕事を生む。</div>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Data Point 1 -->
+                    <div class="p-8 rounded-xl glassmorphism text-center animate-scale-in">
+                        <p class="text-7xl font-black text-blue-600">100<span class="text-5xl">%</span></p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-800">男性育休取得率</h3>
+                        <p class="mt-2 text-gray-600">「取るのが当たり前」の文化。家族との時間もキャリアも、諦めない。</p>
                     </div>
-                    <div class="data-item" onclick="toggleData(this)">
-                        <div class="data-number">123<span class="unit">日</span></div>
-                        <div class="data-label">年間休日</div>
-                        <div class="data-detail">完全週休2日制＋祝日。<br>自分の時間を大切にできる環境。</div>
+                    <!-- Data Point 2 -->
+                    <div class="p-8 rounded-xl glassmorphism text-center animate-scale-in" style="animation-delay: 0.2s;">
+                        <p class="text-7xl font-black text-blue-600">83.4<span class="text-5xl">%</span></p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-800">有給休暇取得率</h3>
+                        <p class="mt-2 text-gray-600">しっかり休み、しっかり遊ぶ。オンとオフのメリハリが、良い仕事を生む。</p>
                     </div>
-                    <div class="data-item highlight" onclick="toggleData(this)">
-                        <div class="data-number">High</div>
-                        <div class="data-label">可処分所得</div>
-                        <div class="data-detail">東京と比較しても<br>「使えるお金」は多い。<br>豊かな暮らしがここにある。</div>
+                    <!-- Data Point 3 -->
+                    <div class="p-8 rounded-xl glassmorphism text-center animate-scale-in" style="animation-delay: 0.4s;">
+                        <p class="text-7xl font-black accent-yellow"><i class="fa-solid fa-award"></i></p>
+                        <h3 class="mt-4 text-xl font-bold text-gray-800">ホワイト500認定</h3>
+                        <p class="mt-2 text-gray-600">健康経営優良法人として国が認定。働きやすさは、お墨付きです。</p>
                     </div>
                 </div>
-                <div class="tap-hint">👆 数字をタップして詳細を見る</div>
-            </div>
-        </section>
-
-        <!-- Scene 4: People & Workstyle (Vlog Style) -->
-        <section class="scene" id="scene-4">
-            <div class="content-wrapper">
-                <h2 class="section-title">REAL VLOG</h2>
-                <div class="vlog-grid">
-                    <div class="vlog-item">
-                        <div class="vlog-thumb thumb-1">
-                            <span class="play-icon">▶</span>
-                        </div>
-                        <p>AM 10:00<br>若手社員の現場ルーティン</p>
-                    </div>
-                    <div class="vlog-item">
-                        <div class="vlog-thumb thumb-2">
-                            <span class="play-icon">▶</span>
-                        </div>
-                        <p>PM 15:00<br>ハイパーフレックスでサーフィンへ</p>
-                    </div>
+                 <div class="mt-12">
+                     <p class="text-gray-700 font-semibold">その他：年間最大10万円のカフェテリアプラン、独身寮・社宅完備 etc.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Scene 5: Conversion -->
-        <section class="scene" id="scene-5">
-            <div class="content-wrapper centered">
-                <h2 class="section-title">JOIN US</h2>
-                <p class="final-message">まずは、少しだけ<br>未来の話をしませんか。</p>
-                
-                <div class="cta-container">
-                    <a href="#" class="btn btn-line">
-                        <span class="icon-line">L</span> LINEでつながる
-                    </a>
-                    <a href="#" class="btn btn-primary">
-                        先輩の話を聞いてみる
-                    </a>
+        <!-- 6. Career (Growth) -->
+        <section id="career" class="py-20 md:py-28 px-6 bg-gray-100">
+            <div class="container mx-auto">
+                <div class="md:flex items-center gap-12 max-w-6xl mx-auto">
+                    <div class="md:w-1/2">
+                        <h2 class="text-sm font-bold tracking-widest text-blue-500 uppercase">Growth</h2>
+                        <p class="mt-4 text-4xl md:text-5xl font-black text-blue-900">文系でも、未経験でも、<br>プロになれる場所。</p>
+                        <p class="mt-6 text-gray-600 leading-relaxed">
+                            「配属ガチャが不安…」「専門知識がない…」大丈夫。北陸電力には、ゼロから一流のプロフェッショナルを育てる「能力開発センター」があります。充実した研修と、一人ひとりのキャリアプランに寄り添う丁寧な配属プロセスで、君の成長を全力でバックアップ。安心して、未来への一歩を踏み出そう。
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 mt-8 md:mt-0">
+                        <img src="https://placehold.co/600x450/1d4ed8/ffffff?text=Training_Center" alt="能力開発センターでの研修風景" class="rounded-xl shadow-xl">
+                    </div>
                 </div>
-                
-                <footer class="lp-footer">
-                    <small>© Hokuriku Electric Power Company.</small>
-                </footer>
             </div>
         </section>
 
     </main>
+    
+    <!-- 7. Footer & Sticky CTA -->
+    <footer id="cta" class="bg-blue-900 text-white py-16 px-6 pb-32 md:pb-16">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-black">さあ、君の物語を始めよう。</h2>
+            <p class="mt-4 text-blue-200 max-w-xl mx-auto">安定も、挑戦も、成長も。君が求める全てがここにある。まずは、プレエントリーから。</p>
+            <div class="mt-8">
+                 <a href="#" class="bg-white text-blue-600 font-bold py-4 px-10 rounded-full text-lg hover:bg-gray-200 transition-colors">プレエントリーはこちら</a>
+            </div>
+            <div class="mt-16 text-sm text-blue-300">
+                <p>&copy; 2026 Hokuriku Electric Power Company. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-    <script src="script.js"></script>
+    <!-- Sticky Footer CTA for Mobile -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-white/70 backdrop-blur-sm z-40 md:hidden border-t border-gray-200">
+        <a href="#" class="block w-full bg-blue-600 text-white text-center font-bold py-4 rounded-full text-lg thumb-zone-button hover:bg-blue-700 transition-colors">
+            <i class="fa-solid fa-paper-plane mr-2"></i>エントリーする
+        </a>
+    </div>
+
 </body>
 </html>
